@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Multilingual LLM Demo</title>
+    <style>
+        body { font-family: Arial; background: #f4f6f7; }
+        .container {
+            width: 60%;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            margin-top: 50px;
+            border-radius: 8px;
+        }
+        textarea { width: 100%; height: 100px; }
+        button { padding: 10px 20px; margin-top: 10px; }
+        select { padding: 8px; }
+        .output {
+            margin-top: 20px;
+            background: #eef;
+            padding: 15px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Multilingual Text Generation & Translation</h2>
+    <form method="POST">
+        <textarea name="text" placeholder="Enter text here..." required></textarea><br><br>
+        <select name="task">
+            <option value="en_fr">English to French</option>
+            <option value="en_hi">English to Hindi</option>
+            <option value="generate">Text Generation</option>
+        </select><br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    {% if output %}
+    <div class="output">
+        <strong>Output:</strong><br>
+        {{ output }}
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>
